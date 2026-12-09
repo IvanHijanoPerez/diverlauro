@@ -18,6 +18,8 @@ Publicada en **https://diverlauro.com/** (Cloudflare Pages: cada `git push` a `m
 - **Contacto por cualquier canal**: WhatsApp, correo, Instagram, Facebook y teléfono.
 - **Formulario → WhatsApp** con tipo de celebración, fecha, horario e invitados. No necesita servidor ni guarda datos.
 - **SEO local**: datos estructurados `LocalBusiness`/`EventVenue`, `Service`, `BreadcrumbList` y `FAQPage`; Open Graph; `sitemap.xml`; `robots.txt`.
+- **Condiciones de reserva** (`/condiciones/`) y páginas legales: **aviso legal**, **privacidad** y **cookies**. Se editan en `tools/legal.py` (revisadlas con el gestor).
+- **Sin cookies de terceros al entrar**: las fuentes se sirven desde la propia web (`fonts/`, licencia OFL) y el mapa de Google solo se carga al pulsar «Ver el mapa».
 - **Kit de Instagram** en `redes-sociales/` (ver `redes-sociales/LEEME.md`).
 
 ## Estructura
@@ -25,6 +27,7 @@ Publicada en **https://diverlauro.com/** (Cloudflare Pages: cada `git push` a `m
 ```
 tools/build.py        GENERA la portada, las páginas de celebración y las guías (textos, FAQ, SEO, reseñas)
 tools/ideas.py        Textos de las guías de /ideas/
+tools/legal.py        Condiciones de reserva, aviso legal, privacidad y cookies
 tools/redes.py        GENERA el kit de Instagram (PNG) desde plantillas HTML
 tools/partials/       Iconos compartidos
 index.html            Portada (generada)

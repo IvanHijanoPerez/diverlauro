@@ -35,7 +35,7 @@ ARTICLES = [
 </ul>
 
 <h2>5. Temática y decoración</h2>
-<p>No hace falta gastar mucho: elige dos o tres colores y repítelos en globos, mantel y servilletas. Un cartel con el nombre y la edad, una mesa dulce sencilla y un rincón para fotos lucen mucho.</p>
+<p>No hace falta gastar mucho: elige dos o tres colores y repítelos en globos, mantel y servilletas. Un cartel con el nombre y la edad, una mesa dulce sencilla y un rincón para fotos lucen mucho. Si lo celebras en un salón, pregunta qué se puede decorar: en muchos no se puede pegar nada en paredes ni techo, ni usar confeti.</p>
 
 <h2>6. Merienda y tarta</h2>
 <ul>
@@ -45,14 +45,14 @@ ARTICLES = [
 </ul>
 
 <h2>7. Actividades</h2>
-<p>Con un parque de bolas y espacio para correr, los niños se entretienen solos buena parte del tiempo. Para el resto, una piñata, un par de juegos de grupo y la música de sus canciones favoritas son suficientes.</p>
+<p>Con un parque de bolas, una cama elástica y espacio para correr, los niños tienen diversión para rato (siempre con algún adulto pendiente de ellos). Para el resto, una piñata, un par de juegos de grupo y la música de sus canciones favoritas son suficientes.</p>
 
 <h2>Checklist para el día del cumpleaños</h2>
 <ul class="checklist">
 <li>Tarta, velas, número y mechero</li>
 <li>Platos, vasos, servilletas y cubiertos</li>
 <li>Bebidas y hielo</li>
-<li>Decoración y cinta adhesiva</li>
+<li>Decoración (globos, mantel, cartel de pie…)</li>
 <li>Bolsas de chuches o detalles para los invitados</li>
 <li>Música preparada en el móvil</li>
 <li>Bolsas de basura</li>
@@ -97,7 +97,7 @@ ARTICLES = [
 
 <h2>El día antes</h2>
 <ul class="checklist">
-<li>Deja montada la decoración si el salón lo permite.</li>
+<li>Pregunta al salón cuándo puedes montar la decoración y qué está permitido.</li>
 <li>Comprueba bebidas, hielo y que haya sitio en la nevera.</li>
 <li>Ten a mano: velas, mechero, cuchillo para la tarta, servilletas de sobra y bolsas de basura.</li>
 </ul>

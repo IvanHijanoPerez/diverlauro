@@ -31,9 +31,8 @@
   <link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
   <script>
     (function () {
@@ -98,7 +97,7 @@
       "name": "¿Cabemos todos?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "La sala es amplia y diáfana. Dinos cuántos invitados sois y te confirmamos cómo montar las mesas."
+        "text": "La nave tiene 180 m² y un patio delantero de 65 m². El aforo máximo permitido es de 98 personas, aunque para estar cómodos recomendamos no llegar al máximo. Dinos cuántos invitados sois y te aconsejamos cómo montar las mesas."
       }
     },
     {
@@ -114,7 +113,7 @@
       "name": "¿Puedo decorar el salón?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Claro. Cada familia lo decora a su manera: colores, centros de mesa, globos o photocall."
+        "text": "Sí. Cada familia lo decora a su manera con colores, centros de mesa, globos o un photocall de pie, sin pegar nada en paredes ni techo."
       }
     },
     {
@@ -229,7 +228,7 @@
         <ul class="feat-grid">
           <li class="feat reveal tilt" style="--d:0.04s"><span class="feat-ic"><svg class="ic"><use href="#i-users"/></svg></span><strong>Mesas para todos</strong><span>Montamos las mesas como mejor os venga: imperiales o por grupos.</span></li>
           <li class="feat reveal tilt" style="--d:0.10s"><span class="feat-ic"><svg class="ic"><use href="#i-game"/></svg></span><strong>Los niños, entretenidos</strong><span>Parque de bolas con tobogán y rincón infantil para que los peques disfruten.</span></li>
-          <li class="feat reveal tilt" style="--d:0.16s"><span class="feat-ic"><svg class="ic"><use href="#i-palette"/></svg></span><strong>Decóralo a tu gusto</strong><span>Manteles, centros, globos, mesa dulce… a tu estilo.</span></li>
+          <li class="feat reveal tilt" style="--d:0.16s"><span class="feat-ic"><svg class="ic"><use href="#i-palette"/></svg></span><strong>Decoración a tu gusto</strong><span>Manteles, centros, globos, mesa dulce… (sin pegar nada en paredes ni techo).</span></li>
           <li class="feat reveal tilt" style="--d:0.22s"><span class="feat-ic"><svg class="ic"><use href="#i-utensils"/></svg></span><strong>Office equipado</strong><span>Frigorífico y microondas para la comida y las bebidas.</span></li>
           <li class="feat reveal tilt" style="--d:0.28s"><span class="feat-ic"><svg class="ic"><use href="#i-music"/></svg></span><strong>Sonido y TV</strong><span>Para la música y el vídeo de fotos del protagonista.</span></li>
           <li class="feat reveal tilt" style="--d:0.34s"><span class="feat-ic"><svg class="ic"><use href="#i-snow"/></svg></span><strong>Climatizado</strong><span>Cómodo en cualquier época del año.</span></li>
@@ -261,7 +260,7 @@
         <div class="faq">
           <details class="reveal" style="--d:0.04s">
             <summary>¿Cabemos todos?<svg class="ic"><use href="#i-plus"/></svg></summary>
-            <div class="faq-a"><p>La sala es amplia y diáfana. Dinos cuántos invitados sois y te confirmamos cómo montar las mesas.</p></div>
+            <div class="faq-a"><p>La nave tiene 180 m² y un patio delantero de 65 m². El aforo máximo permitido es de 98 personas, aunque para estar cómodos recomendamos no llegar al máximo. Dinos cuántos invitados sois y te aconsejamos cómo montar las mesas.</p></div>
           </details>
           <details class="reveal" style="--d:0.08s">
             <summary>¿Se pueden celebrar bodas y aniversarios?<svg class="ic"><use href="#i-plus"/></svg></summary>
@@ -269,7 +268,7 @@
           </details>
           <details class="reveal" style="--d:0.12s">
             <summary>¿Puedo decorar el salón?<svg class="ic"><use href="#i-plus"/></svg></summary>
-            <div class="faq-a"><p>Claro. Cada familia lo decora a su manera: colores, centros de mesa, globos o photocall.</p></div>
+            <div class="faq-a"><p>Sí. Cada familia lo decora a su manera con colores, centros de mesa, globos o un photocall de pie, sin pegar nada en paredes ni techo.</p></div>
           </details>
           <details class="reveal" style="--d:0.16s">
             <summary>¿Cómo reservo?<svg class="ic"><use href="#i-plus"/></svg></summary>
@@ -333,6 +332,7 @@
     </div>
     <div class="container footer-bottom">
       <p>© <span id="year">2026</span> Diver Lauro · Calle Crianza, 30 · 29130 Alhaurín de la Torre (Málaga) · 647 91 30 22 · <a href="mailto:info@diverlauro.com">info@diverlauro.com</a></p>
+      <p class="footer-legal"><a href="/condiciones/">Condiciones de reserva</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a> · <a href="/cookies/">Cookies</a></p>
     </div>
   </footer>
 

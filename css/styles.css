@@ -730,3 +730,37 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .g-card blockquote { margin: 0; color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
 .g-reviews-more { margin-top: 1.4rem; }
 @keyframes popin { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+
+/* ---------- Fuentes servidas desde la propia web (licencia SIL OFL) ---------- */
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 600 800; font-stretch: 100%; font-display: swap; src: url("/fonts/bricolage-grotesque-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Kaushan Script"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/kaushan-script-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* ---------- Mapa que solo se carga al pulsar ---------- */
+.map-load {
+  position: absolute; inset: 0; width: 100%; display: grid; place-content: center; justify-items: center; gap: .5rem; padding: 2rem; border: 0; cursor: pointer; text-align: center; color: var(--navy);
+  background:
+    linear-gradient(0deg, rgba(255,255,255,.55), rgba(255,255,255,.55)),
+    repeating-linear-gradient(35deg, transparent 0 46px, rgba(13,48,93,.10) 46px 52px),
+    repeating-linear-gradient(-55deg, transparent 0 70px, rgba(13,48,93,.08) 70px 78px),
+    #E9EEF7;
+}
+.map-load strong { font-family: var(--font-display); font-size: 1.5rem; }
+.map-load small { max-width: 22rem; font-size: .88rem; font-weight: 600; color: #4C5F80; }
+.map-pin { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--coral); color: #fff; box-shadow: 0 14px 30px -12px var(--coral); transition: transform .4s var(--spring); }
+.map-pin .ic { transform: rotate(45deg); width: 28px; height: 28px; }
+.map-load:hover .map-pin { transform: rotate(-45deg) translate(4px, -4px); }
+[data-mode="night"] .map-load { background: linear-gradient(0deg, rgba(7,15,38,.55), rgba(7,15,38,.55)), repeating-linear-gradient(35deg, transparent 0 46px, rgba(255,255,255,.08) 46px 52px), repeating-linear-gradient(-55deg, transparent 0 70px, rgba(255,255,255,.06) 70px 78px), #111F45; color: #F7F1DD; }
+[data-mode="night"] .map-load small { color: #A9B4D0; }
+
+/* ---------- Condiciones y páginas legales ---------- */
+.res-terms { display: flex; gap: .6rem; align-items: flex-start; margin-top: 1.4rem; padding: 1rem 1.1rem; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); font-size: .98rem; }
+.res-terms .ic { flex-shrink: 0; width: 26px; height: 26px; padding: 5px; border-radius: 50%; background: var(--yellow); color: var(--navy); stroke-width: 3; }
+.res-terms a, .doc a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.article ol { margin: 0 0 1.2rem; padding-left: 1.4rem; color: var(--ink-soft); }
+.article ol li { margin-bottom: .6rem; }
+.article ul.checklist-no li::before { background: var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center / 58% no-repeat; }
+.doc-note { margin-top: 2rem !important; font-size: .92rem; font-style: italic; }
+.footer-legal { margin-top: .6rem; }
+.footer-legal a { text-decoration: underline; text-underline-offset: 3px; }
+.footer-legal a:hover { color: var(--yellow); }

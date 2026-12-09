@@ -176,6 +176,17 @@
     gIO.observe($("#opiniones") || gBox);
   }
 
+  /* ---------- Mapa: solo se carga al pulsar (sin cookies de Google hasta entonces) ---------- */
+  $$(".map-load").forEach((btn) => btn.addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.title = "Mapa de Diver Lauro en Alhaurín de la Torre";
+    f.src = btn.dataset.mapSrc;
+    f.loading = "lazy";
+    f.referrerPolicy = "no-referrer-when-downgrade";
+    btn.parentNode.insertBefore(f, btn);
+    btn.hidden = true;
+  }));
+
   /* ---------- Formulario → WhatsApp ---------- */
   const form = $("#reserve-form");
   if (form) {

@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ideas import ARTICLES, FECHA as IDEAS_FECHA  # noqa: E402
+from legal import DOCS, AFORO  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://diverlauro.com"  # dirección oficial (sin barra final)
@@ -66,7 +67,7 @@ PAGES = [
         "photo": ("parque-bolas", "Parque de bolas con tobogán de Diver Lauro", 1600, 960),
         "wa": "Hola, me gustaría información para celebrar un cumpleaños infantil en Diver Lauro",
         "features": [
-            ("game", "Parque de bolas y tobogán", "La zona favorita de los niños, siempre a la vista de los padres."),
+            ("game", "Parque de bolas y cama elástica", "Con tobogán: la zona favorita de los niños, siempre a la vista de los padres."),
             ("heart", "Rincón infantil", "Mesita, sillas y pizarra para los más pequeños."),
             ("users", "Sitio para los adultos", "Mesas y sillas para merendar tranquilos mientras ellos juegan."),
             ("utensils", "Office equipado", "Frigorífico y microondas para la tarta, las bebidas y la comida."),
@@ -74,9 +75,9 @@ PAGES = [
             ("snow", "Climatizado", "Cómodo en verano y en invierno."),
         ],
         "faq": [
-            ("¿Qué tiene el salón para un cumpleaños infantil?", "Parque de bolas con tobogán y rincón infantil para los niños, y mesas y sillas, equipo de sonido, TV y zona de office con frigorífico y microondas para los mayores. Todo climatizado."),
+            ("¿Qué tiene el salón para un cumpleaños infantil?", "Parque de bolas con tobogán, cama elástica y rincón infantil para los niños, y mesas y sillas, equipo de sonido, TV y zona de office con frigorífico y microondas para los mayores. Todo climatizado."),
             ("¿Cómo reservo el cumpleaños?", f"Escríbenos por WhatsApp ({PHONE}), por correo a {EMAIL} o por mensaje en Instagram o Facebook, con la fecha, el horario y el número aproximado de niños y adultos. Te confirmamos disponibilidad y precio."),
-            ("¿Puedo decorar el salón?", "Claro: globos, manteles, mesa dulce, piñata… Cuéntanos tu idea y te ayudamos a organizarla."),
+            ("¿Puedo decorar el salón?", "Sí: globos, manteles, mesa dulce, piñata o un photocall de pie. Lo único que no se puede es pegar nada en paredes ni techo, ni usar confeti. Cuéntanos tu idea y te ayudamos."),
             ("¿Dónde está Diver Lauro?", "En la Calle Crianza, 30, 29130 Alhaurín de la Torre (Málaga), a pocos minutos de Málaga capital, Churriana y Alhaurín el Grande."),
         ],
     },
@@ -94,15 +95,15 @@ PAGES = [
         "features": [
             ("users", "Mesas para todos", "Montamos las mesas como mejor os venga: imperiales o por grupos."),
             ("game", "Los niños, entretenidos", "Parque de bolas con tobogán y rincón infantil para que los peques disfruten."),
-            ("palette", "Decóralo a tu gusto", "Manteles, centros, globos, mesa dulce… a tu estilo."),
+            ("palette", "Decoración a tu gusto", "Manteles, centros, globos, mesa dulce… (sin pegar nada en paredes ni techo)."),
             ("utensils", "Office equipado", "Frigorífico y microondas para la comida y las bebidas."),
             ("music", "Sonido y TV", "Para la música y el vídeo de fotos del protagonista."),
             ("snow", "Climatizado", "Cómodo en cualquier época del año."),
         ],
         "faq": [
-            ("¿Cabemos todos?", "La sala es amplia y diáfana. Dinos cuántos invitados sois y te confirmamos cómo montar las mesas."),
+            ("¿Cabemos todos?", f"La nave tiene 180 m² y un patio delantero de 65 m². El aforo máximo permitido es de {AFORO} personas, aunque para estar cómodos recomendamos no llegar al máximo. Dinos cuántos invitados sois y te aconsejamos cómo montar las mesas."),
             ("¿Se pueden celebrar bodas y aniversarios?", "Sí. Además de comuniones y bautizos celebramos bodas íntimas, aniversarios y reuniones familiares."),
-            ("¿Puedo decorar el salón?", "Claro. Cada familia lo decora a su manera: colores, centros de mesa, globos o photocall."),
+            ("¿Puedo decorar el salón?", "Sí. Cada familia lo decora a su manera con colores, centros de mesa, globos o un photocall de pie, sin pegar nada en paredes ni techo."),
             ("¿Cómo reservo?", f"Escríbenos por WhatsApp ({PHONE}), por correo a {EMAIL} o por Instagram o Facebook, con la fecha, el horario y el número de invitados. Te confirmamos disponibilidad y precio."),
         ],
     },
@@ -123,7 +124,7 @@ PAGES = [
             ("speaker", "Equipo de sonido", "Pon vuestra música y a darlo todo."),
             ("sofa", "Espacio para bailar", "Sala diáfana para montar la fiesta como queráis."),
             ("utensils", "Office con frigorífico", "Para las bebidas, la cena y la tarta."),
-            ("palette", "Decoración libre", "Globos, photocall, temática… a vuestro gusto."),
+            ("palette", "Decoración a vuestro gusto", "Globos, photocall de pie, temática… (sin pegar nada en paredes ni techo)."),
             ("snow", "Climatizado", "Para que nadie pase calor bailando."),
         ],
         "faq": [
@@ -171,7 +172,7 @@ EXTRA_CARDS = [
 # ---------------------------------------------------------------------------
 # Partes comunes
 # ---------------------------------------------------------------------------
-def head(title, desc, path, jsonld, og_image="/img/og-image.jpg"):
+def head(title, desc, path, jsonld, og_image="/img/og-image.jpg", index=True):
     url = SITE + path
     ld = "\n".join(f'  <script type="application/ld+json">\n{json.dumps(x, ensure_ascii=False, indent=2)}\n  </script>' for x in jsonld)
     return f"""<!doctype html>
@@ -181,7 +182,7 @@ def head(title, desc, path, jsonld, og_image="/img/og-image.jpg"):
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content="{desc}">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="{"index, follow, max-image-preview:large" if index else "noindex, follow"}">
   <link rel="canonical" href="{url}">
   <meta name="theme-color" content="#EBD450">
   <meta name="geo.region" content="ES-MA">
@@ -207,9 +208,8 @@ def head(title, desc, path, jsonld, og_image="/img/og-image.jpg"):
   <link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="{FONTS}" rel="stylesheet">
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
   <script>
     (function () {{
@@ -301,6 +301,7 @@ def footer():
     </div>
     <div class="container footer-bottom">
       <p>© <span id="year">2026</span> Diver Lauro · Calle Crianza, 30 · 29130 Alhaurín de la Torre (Málaga) · {PHONE} · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+      <p class="footer-legal"><a href="/condiciones/">Condiciones de reserva</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a> · <a href="/cookies/">Cookies</a></p>
     </div>
   </footer>
 
@@ -333,7 +334,7 @@ BUSINESS_LD = {
     "@id": f"{SITE}/#negocio",
     "name": "Diver Lauro",
     "alternateName": "Diver Lauro Salón de Celebraciones",
-    "description": "Salón de celebraciones en Alhaurín de la Torre (Málaga) para cumpleaños, comuniones, bautizos, bodas, despedidas de soltero/a, comidas de empresa y eventos privados, de día y de noche. Con parque de bolas, equipo de sonido y salón climatizado.",
+    "description": "Salón de celebraciones de 180 m² con patio de 65 m² en Alhaurín de la Torre (Málaga) para cumpleaños, comuniones, bautizos, bodas, despedidas de soltero/a, comidas de empresa y eventos privados, de día y de noche. Con parque de bolas, cama elástica, equipo de sonido y salón climatizado.",
     "url": f"{SITE}/",
     "logo": f"{SITE}/img/logo.png",
     "image": [f"{SITE}/img/og-image.jpg", f"{SITE}/img/fotos/parque-bolas.webp", f"{SITE}/img/fotos/fachada.webp"],
@@ -346,7 +347,7 @@ BUSINESS_LD = {
     "hasMap": "https://www.google.com/maps/search/?api=1&query=36.6574069%2C-4.5781131",
     "areaServed": ["Alhaurín de la Torre", "Alhaurín el Grande", "Churriana", "Cártama", "Benalmádena", "Torremolinos", "Málaga"],
     "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": n, "value": True} for n in
-                       ["Parque de bolas y tobogán", "Rincón infantil", "Equipo de sonido y TV",
+                       ["Parque de bolas y tobogán", "Cama elástica", "Rincón infantil", "Patio exterior", "Equipo de sonido y TV",
                         "Zona de office con frigorífico y microondas", "Aire acondicionado"]],
     "sameAs": [INSTAGRAM, FACEBOOK],
 }
@@ -355,8 +356,9 @@ HOME_FAQ = [
     ("¿Qué celebraciones se pueden hacer en Diver Lauro?", "De todo: cumpleaños infantiles y de adultos, comuniones, bautizos, bodas y aniversarios, despedidas de soltero/a, comidas y cenas de empresa, reuniones familiares, peñas y eventos privados."),
     ("¿Se pueden hacer fiestas de noche?", "Sí. Tenemos horario de día y de noche: desde una merienda infantil hasta una cena o una fiesta nocturna. Consúltanos el horario para tu fecha."),
     ("¿Cómo reservo el salón?", f"Escríbenos por WhatsApp o llámanos al {PHONE}, mándanos un correo a {EMAIL} o un mensaje por Instagram o Facebook. Dinos la fecha, el horario, el tipo de celebración y cuántos seréis, y te confirmamos disponibilidad y precio."),
-    ("¿Qué incluye el salón?", "Sala amplia con mesas y sillas, parque de bolas con tobogán, rincón infantil, equipo de sonido y TV, zona de office con frigorífico y microondas, tronas, aseos y aire acondicionado."),
-    ("¿Puedo decorarlo a mi gusto?", "¡Claro! Globos, manteles, mesas dulces, photocalls… Cuéntanos tu idea y te ayudamos."),
+    ("¿Qué incluye el salón?", "Nave de 180 m² con mesas y sillas y patio delantero de 65 m², parque de bolas con tobogán, cama elástica, rincón infantil, equipo de sonido y TV, zona de office con frigorífico y microondas, tronas, aseos y aire acondicionado."),
+    ("¿Puedo decorarlo a mi gusto?", "Sí: globos, manteles, mesas dulces, photocalls de pie… Solo te pedimos no pegar nada en paredes ni techo y no usar confeti ni arroz. Cuéntanos tu idea y te ayudamos."),
+    ("¿Qué necesito para reservar?", "Una señal de 100 € para bloquear la fecha y un contrato de alquiler a nombre de una persona mayor de edad, para el que te pediremos el DNI. El resto se paga a la entrega de llaves, junto con una fianza de 100 € que se devuelve al terminar. Tienes todo explicado en las condiciones de reserva (diverlauro.com/condiciones)."),
     ("¿Dónde está Diver Lauro?", "En la Calle Crianza, 30, 29130 Alhaurín de la Torre (Málaga), a pocos minutos de Málaga capital, Churriana y Alhaurín el Grande."),
 ]
 
@@ -523,11 +525,11 @@ def build_home():
         <div class="bento">
           <figure class="ph ph-xl reveal" style="--d:.04s">
             <img src="/img/fotos/parque-bolas.webp" alt="Parque de bolas con tobogán y estructuras de colores en Diver Lauro" width="1600" height="960" loading="lazy">
-            <figcaption><span class="tag">La estrella para los peques</span><strong>Parque de bolas y tobogán</strong></figcaption>
+            <figcaption><span class="tag">La estrella para los peques</span><strong>Parque de bolas, tobogán y cama elástica</strong></figcaption>
           </figure>
           <div class="tile-g tile-wide reveal" style="--d:.1s;--c:#0D305D">
             <span class="tile-ic">{ic("users")}</span>
-            <strong>Sala amplia y diáfana</strong><span>Mesas y sillas para tus invitados, montadas a tu medida.</span>
+            <strong>180 m² + patio de 65 m²</strong><span>Sala diáfana con mesas y sillas montadas a tu medida.</span>
           </div>
           <figure class="ph reveal" style="--d:.16s">
             <img src="/img/fotos/rincon-infantil-sm.webp" alt="Rincón infantil con mesa, sillitas y pizarra" width="800" height="450" loading="lazy">
@@ -543,7 +545,7 @@ def build_home():
           </div>
           <div class="tile-g reveal" style="--d:.34s;--c:#F25C54">
             <span class="tile-ic">{ic("palette")}</span>
-            <strong>Decóralo a tu gusto</strong><span>Globos, mesa dulce, photocall…</span>
+            <strong>Decoración a tu gusto</strong><span>Globos, mesa dulce, photocall de pie…</span>
           </div>
           <div class="tile-g tile-wide reveal" style="--d:.4s;--c:#2B7BE4">
             <span class="tile-ic">{ic("snow")}</span>
@@ -557,6 +559,8 @@ def build_home():
           <li>{ic("utensils")} Frigorífico y microondas</li>
           <li>{ic("users")} Mesas y sillas</li>
           <li>{ic("game")} Rincón infantil</li>
+          <li>{ic("spark")} Cama elástica</li>
+          <li>{ic("sun")} Patio de 65 m²</li>
           <li>{ic("heart")} Tronas para bebés</li>
           <li>{ic("check")} Aseos</li>
         </ul>
@@ -611,6 +615,7 @@ def build_home():
             <li>{ic("check")} Horario de día o de noche</li>
             <li>{ic("check")} Trato cercano y familiar</li>
           </ul>
+          <p class="res-terms reveal" style="--d:.28s">{ic("check")} <span>Para reservar: <strong>señal de 100 €</strong> y <strong>contrato</strong> a nombre de un adulto (con su DNI). Lee las <a href="/condiciones/">condiciones de reserva</a>.</span></p>
           <p class="other-ch reveal" style="--d:.3s">¿Prefieres otro canal? Escríbenos a <a href="mailto:{EMAIL}">{EMAIL}</a>, por <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a> o por <a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a>.</p>
         </div>
         <form class="reserve-form reveal" style="--d:.12s" id="reserve-form" novalidate>
@@ -741,7 +746,11 @@ def build_home():
           </address>
         </div>
         <div class="map reveal" style="--d:.12s">
-          <iframe title="Mapa de Diver Lauro en Alhaurín de la Torre" src="https://maps.google.com/maps?q=36.6574069,-4.5781131&amp;z=16&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <button class="map-load" type="button" data-map-src="https://maps.google.com/maps?q=36.6574069,-4.5781131&amp;z=16&amp;hl=es&amp;output=embed">
+            <span class="map-pin">{ic("pin")}</span>
+            <strong>Ver el mapa</strong>
+            <small>Calle Crianza, 30 · Alhaurín de la Torre<br>Al pulsar se carga Google Maps, que puede usar sus propias cookies.</small>
+          </button>
           <a class="btn btn-primary map-btn" href="{MAPS_DIR}" target="_blank" rel="noopener">Cómo llegar {ic("arrow")}</a>
         </div>
       </div>
@@ -977,11 +986,44 @@ def build_article(a):
     out.write_text(html, encoding="utf-8")
 
 
+def build_doc(d):
+    path = f"/{d['slug']}/"
+    ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"{SITE}/"},
+        {"@type": "ListItem", "position": 2, "name": d["h1"], "item": SITE + path}]}]
+    html = head(d["title"], d["desc"], path, ld, index=d["index"])
+    html += header(False)
+    html += f"""
+  <main id="contenido">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container article-head">
+        <nav class="crumbs reveal" aria-label="Migas de pan"><a href="/">Inicio</a> <span aria-hidden="true">/</span> <span>{d['h1']}</span></nav>
+        <p class="kicker reveal" style="--d:.05s">{d['kicker']}</p>
+        <h1 id="page-title" class="reveal" style="--d:.1s">{d['h1']}</h1>
+        <p class="hero-lead reveal" style="--d:.18s">{d['intro']}</p>
+      </div>
+    </section>
+    <section class="section section-article">
+      <div class="container">
+        <article class="article doc">
+{d['body']}
+        </article>
+      </div>
+    </section>
+{cta()}  </main>
+
+"""
+    html += footer()
+    out = ROOT / d["slug"] / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+
+
 def build_sitemap():
     from datetime import date
     today = date.today().isoformat()
     urls = [("/", "1.0")] + [(f"/{p['slug']}/", "0.8") for p in PAGES] + [("/ideas/", "0.6")] + \
-        [(f"/ideas/{a['slug']}/", "0.6") for a in ARTICLES]
+        [(f"/ideas/{a['slug']}/", "0.6") for a in ARTICLES] + [(f"/{d['slug']}/", "0.4") for d in DOCS if d["index"]]
     body = "\n".join(f"  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{today}</lastmod>\n    <priority>{pr}</priority>\n  </url>" for u, pr in urls)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n', encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /tools/\nDisallow: /redes-sociales/\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
@@ -994,5 +1036,7 @@ if __name__ == "__main__":
     build_ideas_index()
     for art in ARTICLES:
         build_article(art)
+    for doc in DOCS:
+        build_doc(doc)
     build_sitemap()
     print("OK:", "index.html +", len(PAGES), "páginas +", len(ARTICLES), "guías + sitemap.xml + robots.txt")

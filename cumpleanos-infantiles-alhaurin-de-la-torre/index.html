@@ -31,9 +31,8 @@
   <link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
   <script>
     (function () {
@@ -98,7 +97,7 @@
       "name": "¿Qué tiene el salón para un cumpleaños infantil?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Parque de bolas con tobogán y rincón infantil para los niños, y mesas y sillas, equipo de sonido, TV y zona de office con frigorífico y microondas para los mayores. Todo climatizado."
+        "text": "Parque de bolas con tobogán, cama elástica y rincón infantil para los niños, y mesas y sillas, equipo de sonido, TV y zona de office con frigorífico y microondas para los mayores. Todo climatizado."
       }
     },
     {
@@ -114,7 +113,7 @@
       "name": "¿Puedo decorar el salón?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Claro: globos, manteles, mesa dulce, piñata… Cuéntanos tu idea y te ayudamos a organizarla."
+        "text": "Sí: globos, manteles, mesa dulce, piñata o un photocall de pie. Lo único que no se puede es pegar nada en paredes ni techo, ni usar confeti. Cuéntanos tu idea y te ayudamos."
       }
     },
     {
@@ -223,7 +222,7 @@
           <h2 id="inc-title" class="reveal" style="--d:.08s">Todo listo para <span class="script-hl">tu fiesta</span></h2>
         </div>
         <ul class="feat-grid">
-          <li class="feat reveal tilt" style="--d:0.04s"><span class="feat-ic"><svg class="ic"><use href="#i-game"/></svg></span><strong>Parque de bolas y tobogán</strong><span>La zona favorita de los niños, siempre a la vista de los padres.</span></li>
+          <li class="feat reveal tilt" style="--d:0.04s"><span class="feat-ic"><svg class="ic"><use href="#i-game"/></svg></span><strong>Parque de bolas y cama elástica</strong><span>Con tobogán: la zona favorita de los niños, siempre a la vista de los padres.</span></li>
           <li class="feat reveal tilt" style="--d:0.10s"><span class="feat-ic"><svg class="ic"><use href="#i-heart"/></svg></span><strong>Rincón infantil</strong><span>Mesita, sillas y pizarra para los más pequeños.</span></li>
           <li class="feat reveal tilt" style="--d:0.16s"><span class="feat-ic"><svg class="ic"><use href="#i-users"/></svg></span><strong>Sitio para los adultos</strong><span>Mesas y sillas para merendar tranquilos mientras ellos juegan.</span></li>
           <li class="feat reveal tilt" style="--d:0.22s"><span class="feat-ic"><svg class="ic"><use href="#i-utensils"/></svg></span><strong>Office equipado</strong><span>Frigorífico y microondas para la tarta, las bebidas y la comida.</span></li>
@@ -257,7 +256,7 @@
         <div class="faq">
           <details class="reveal" style="--d:0.04s">
             <summary>¿Qué tiene el salón para un cumpleaños infantil?<svg class="ic"><use href="#i-plus"/></svg></summary>
-            <div class="faq-a"><p>Parque de bolas con tobogán y rincón infantil para los niños, y mesas y sillas, equipo de sonido, TV y zona de office con frigorífico y microondas para los mayores. Todo climatizado.</p></div>
+            <div class="faq-a"><p>Parque de bolas con tobogán, cama elástica y rincón infantil para los niños, y mesas y sillas, equipo de sonido, TV y zona de office con frigorífico y microondas para los mayores. Todo climatizado.</p></div>
           </details>
           <details class="reveal" style="--d:0.08s">
             <summary>¿Cómo reservo el cumpleaños?<svg class="ic"><use href="#i-plus"/></svg></summary>
@@ -265,7 +264,7 @@
           </details>
           <details class="reveal" style="--d:0.12s">
             <summary>¿Puedo decorar el salón?<svg class="ic"><use href="#i-plus"/></svg></summary>
-            <div class="faq-a"><p>Claro: globos, manteles, mesa dulce, piñata… Cuéntanos tu idea y te ayudamos a organizarla.</p></div>
+            <div class="faq-a"><p>Sí: globos, manteles, mesa dulce, piñata o un photocall de pie. Lo único que no se puede es pegar nada en paredes ni techo, ni usar confeti. Cuéntanos tu idea y te ayudamos.</p></div>
           </details>
           <details class="reveal" style="--d:0.16s">
             <summary>¿Dónde está Diver Lauro?<svg class="ic"><use href="#i-plus"/></svg></summary>
@@ -329,6 +328,7 @@
     </div>
     <div class="container footer-bottom">
       <p>© <span id="year">2026</span> Diver Lauro · Calle Crianza, 30 · 29130 Alhaurín de la Torre (Málaga) · 647 91 30 22 · <a href="mailto:info@diverlauro.com">info@diverlauro.com</a></p>
+      <p class="footer-legal"><a href="/condiciones/">Condiciones de reserva</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a> · <a href="/cookies/">Cookies</a></p>
     </div>
   </footer>
 

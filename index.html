@@ -31,9 +31,8 @@
   <link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
   <script>
     (function () {
@@ -69,7 +68,7 @@
   "@id": "https://diverlauro.com/#negocio",
   "name": "Diver Lauro",
   "alternateName": "Diver Lauro Salón de Celebraciones",
-  "description": "Salón de celebraciones en Alhaurín de la Torre (Málaga) para cumpleaños, comuniones, bautizos, bodas, despedidas de soltero/a, comidas de empresa y eventos privados, de día y de noche. Con parque de bolas, equipo de sonido y salón climatizado.",
+  "description": "Salón de celebraciones de 180 m² con patio de 65 m² en Alhaurín de la Torre (Málaga) para cumpleaños, comuniones, bautizos, bodas, despedidas de soltero/a, comidas de empresa y eventos privados, de día y de noche. Con parque de bolas, cama elástica, equipo de sonido y salón climatizado.",
   "url": "https://diverlauro.com/",
   "logo": "https://diverlauro.com/img/logo.png",
   "image": [
@@ -111,7 +110,17 @@
     },
     {
       "@type": "LocationFeatureSpecification",
+      "name": "Cama elástica",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
       "name": "Rincón infantil",
+      "value": true
+    },
+    {
+      "@type": "LocationFeatureSpecification",
+      "name": "Patio exterior",
       "value": true
     },
     {
@@ -170,7 +179,7 @@
       "name": "¿Qué incluye el salón?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sala amplia con mesas y sillas, parque de bolas con tobogán, rincón infantil, equipo de sonido y TV, zona de office con frigorífico y microondas, tronas, aseos y aire acondicionado."
+        "text": "Nave de 180 m² con mesas y sillas y patio delantero de 65 m², parque de bolas con tobogán, cama elástica, rincón infantil, equipo de sonido y TV, zona de office con frigorífico y microondas, tronas, aseos y aire acondicionado."
       }
     },
     {
@@ -178,7 +187,15 @@
       "name": "¿Puedo decorarlo a mi gusto?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "¡Claro! Globos, manteles, mesas dulces, photocalls… Cuéntanos tu idea y te ayudamos."
+        "text": "Sí: globos, manteles, mesas dulces, photocalls de pie… Solo te pedimos no pegar nada en paredes ni techo y no usar confeti ni arroz. Cuéntanos tu idea y te ayudamos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué necesito para reservar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Una señal de 100 € para bloquear la fecha y un contrato de alquiler a nombre de una persona mayor de edad, para el que te pediremos el DNI. El resto se paga a la entrega de llaves, junto con una fianza de 100 € que se devuelve al terminar. Tienes todo explicado en las condiciones de reserva (diverlauro.com/condiciones)."
       }
     },
     {
@@ -404,11 +421,11 @@
         <div class="bento">
           <figure class="ph ph-xl reveal" style="--d:.04s">
             <img src="/img/fotos/parque-bolas.webp" alt="Parque de bolas con tobogán y estructuras de colores en Diver Lauro" width="1600" height="960" loading="lazy">
-            <figcaption><span class="tag">La estrella para los peques</span><strong>Parque de bolas y tobogán</strong></figcaption>
+            <figcaption><span class="tag">La estrella para los peques</span><strong>Parque de bolas, tobogán y cama elástica</strong></figcaption>
           </figure>
           <div class="tile-g tile-wide reveal" style="--d:.1s;--c:#0D305D">
             <span class="tile-ic"><svg class="ic"><use href="#i-users"/></svg></span>
-            <strong>Sala amplia y diáfana</strong><span>Mesas y sillas para tus invitados, montadas a tu medida.</span>
+            <strong>180 m² + patio de 65 m²</strong><span>Sala diáfana con mesas y sillas montadas a tu medida.</span>
           </div>
           <figure class="ph reveal" style="--d:.16s">
             <img src="/img/fotos/rincon-infantil-sm.webp" alt="Rincón infantil con mesa, sillitas y pizarra" width="800" height="450" loading="lazy">
@@ -424,7 +441,7 @@
           </div>
           <div class="tile-g reveal" style="--d:.34s;--c:#F25C54">
             <span class="tile-ic"><svg class="ic"><use href="#i-palette"/></svg></span>
-            <strong>Decóralo a tu gusto</strong><span>Globos, mesa dulce, photocall…</span>
+            <strong>Decoración a tu gusto</strong><span>Globos, mesa dulce, photocall de pie…</span>
           </div>
           <div class="tile-g tile-wide reveal" style="--d:.4s;--c:#2B7BE4">
             <span class="tile-ic"><svg class="ic"><use href="#i-snow"/></svg></span>
@@ -438,6 +455,8 @@
           <li><svg class="ic"><use href="#i-utensils"/></svg> Frigorífico y microondas</li>
           <li><svg class="ic"><use href="#i-users"/></svg> Mesas y sillas</li>
           <li><svg class="ic"><use href="#i-game"/></svg> Rincón infantil</li>
+          <li><svg class="ic"><use href="#i-spark"/></svg> Cama elástica</li>
+          <li><svg class="ic"><use href="#i-sun"/></svg> Patio de 65 m²</li>
           <li><svg class="ic"><use href="#i-heart"/></svg> Tronas para bebés</li>
           <li><svg class="ic"><use href="#i-check"/></svg> Aseos</li>
         </ul>
@@ -492,6 +511,7 @@
             <li><svg class="ic"><use href="#i-check"/></svg> Horario de día o de noche</li>
             <li><svg class="ic"><use href="#i-check"/></svg> Trato cercano y familiar</li>
           </ul>
+          <p class="res-terms reveal" style="--d:.28s"><svg class="ic"><use href="#i-check"/></svg> <span>Para reservar: <strong>señal de 100 €</strong> y <strong>contrato</strong> a nombre de un adulto (con su DNI). Lee las <a href="/condiciones/">condiciones de reserva</a>.</span></p>
           <p class="other-ch reveal" style="--d:.3s">¿Prefieres otro canal? Escríbenos a <a href="mailto:info@diverlauro.com">info@diverlauro.com</a>, por <a href="https://www.instagram.com/diverlauro/" target="_blank" rel="noopener">Instagram</a> o por <a href="https://www.facebook.com/Diver-Lauro-193712877866926" target="_blank" rel="noopener">Facebook</a>.</p>
         </div>
         <form class="reserve-form reveal" style="--d:.12s" id="reserve-form" novalidate>
@@ -617,13 +637,17 @@
           </details>
           <details class="reveal" style="--d:0.16s">
             <summary>¿Qué incluye el salón?<svg class="ic"><use href="#i-plus"/></svg></summary>
-            <div class="faq-a"><p>Sala amplia con mesas y sillas, parque de bolas con tobogán, rincón infantil, equipo de sonido y TV, zona de office con frigorífico y microondas, tronas, aseos y aire acondicionado.</p></div>
+            <div class="faq-a"><p>Nave de 180 m² con mesas y sillas y patio delantero de 65 m², parque de bolas con tobogán, cama elástica, rincón infantil, equipo de sonido y TV, zona de office con frigorífico y microondas, tronas, aseos y aire acondicionado.</p></div>
           </details>
           <details class="reveal" style="--d:0.20s">
             <summary>¿Puedo decorarlo a mi gusto?<svg class="ic"><use href="#i-plus"/></svg></summary>
-            <div class="faq-a"><p>¡Claro! Globos, manteles, mesas dulces, photocalls… Cuéntanos tu idea y te ayudamos.</p></div>
+            <div class="faq-a"><p>Sí: globos, manteles, mesas dulces, photocalls de pie… Solo te pedimos no pegar nada en paredes ni techo y no usar confeti ni arroz. Cuéntanos tu idea y te ayudamos.</p></div>
           </details>
           <details class="reveal" style="--d:0.24s">
+            <summary>¿Qué necesito para reservar?<svg class="ic"><use href="#i-plus"/></svg></summary>
+            <div class="faq-a"><p>Una señal de 100 € para bloquear la fecha y un contrato de alquiler a nombre de una persona mayor de edad, para el que te pediremos el DNI. El resto se paga a la entrega de llaves, junto con una fianza de 100 € que se devuelve al terminar. Tienes todo explicado en las condiciones de reserva (diverlauro.com/condiciones).</p></div>
+          </details>
+          <details class="reveal" style="--d:0.28s">
             <summary>¿Dónde está Diver Lauro?<svg class="ic"><use href="#i-plus"/></svg></summary>
             <div class="faq-a"><p>En la Calle Crianza, 30, 29130 Alhaurín de la Torre (Málaga), a pocos minutos de Málaga capital, Churriana y Alhaurín el Grande.</p></div>
           </details>
@@ -668,7 +692,11 @@
           </address>
         </div>
         <div class="map reveal" style="--d:.12s">
-          <iframe title="Mapa de Diver Lauro en Alhaurín de la Torre" src="https://maps.google.com/maps?q=36.6574069,-4.5781131&amp;z=16&amp;hl=es&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <button class="map-load" type="button" data-map-src="https://maps.google.com/maps?q=36.6574069,-4.5781131&amp;z=16&amp;hl=es&amp;output=embed">
+            <span class="map-pin"><svg class="ic"><use href="#i-pin"/></svg></span>
+            <strong>Ver el mapa</strong>
+            <small>Calle Crianza, 30 · Alhaurín de la Torre<br>Al pulsar se carga Google Maps, que puede usar sus propias cookies.</small>
+          </button>
           <a class="btn btn-primary map-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=36.6574069%2C-4.5781131" target="_blank" rel="noopener">Cómo llegar <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
@@ -714,6 +742,7 @@
     </div>
     <div class="container footer-bottom">
       <p>© <span id="year">2026</span> Diver Lauro · Calle Crianza, 30 · 29130 Alhaurín de la Torre (Málaga) · 647 91 30 22 · <a href="mailto:info@diverlauro.com">info@diverlauro.com</a></p>
+      <p class="footer-legal"><a href="/condiciones/">Condiciones de reserva</a> · <a href="/aviso-legal/">Aviso legal</a> · <a href="/privacidad/">Privacidad</a> · <a href="/cookies/">Cookies</a></p>
     </div>
   </footer>
 
