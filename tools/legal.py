@@ -143,7 +143,7 @@ DOCS = [
 
 <h2>Servicios de terceros en la web</h2>
 <ul>
-<li><strong>Google Maps:</strong> el mapa solo se carga si pulsas «Ver el mapa». A partir de ese momento se aplica la política de privacidad de Google.</li>
+<li><strong>Mapa:</strong> el mapa de la web es una imagen de OpenStreetMap guardada en nuestro propio servidor, así que no envía datos a terceros. Si lo pulsas, se abre Google Maps en una pestaña nueva, con su propia política de privacidad.</li>
 <li><strong>Reseñas de Google:</strong> mostramos reseñas públicas de nuestra ficha de Google. Las fotos de perfil de sus autores se cargan desde servidores de Google.</li>
 </ul>
 
@@ -170,7 +170,7 @@ DOCS = [
 <p>No usamos cookies de publicidad ni de analítica.</p>
 
 <h2>Servicios de terceros</h2>
-<p>El <strong>mapa de Google Maps</strong> no se carga hasta que pulsas «Ver el mapa». Si lo haces, Google puede instalar sus propias cookies según su política. Los enlaces a WhatsApp, Instagram, Facebook o Google te llevan a sus webs, que tienen sus propias políticas de cookies.</p>
+<p>El mapa de la web es una imagen guardada en nuestro servidor y no instala cookies. Los enlaces a Google Maps, WhatsApp, Instagram o Facebook te llevan a sus webs, que tienen sus propias políticas de cookies.</p>
 
 <h2>Cómo borrarlas</h2>
 <p>Puedes borrar las cookies y el almacenamiento local desde la configuración de tu navegador en cualquier momento.</p>

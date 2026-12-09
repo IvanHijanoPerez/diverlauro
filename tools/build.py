@@ -20,6 +20,7 @@ EMAIL = "info@diverlauro.com"
 INSTAGRAM = "https://www.instagram.com/diverlauro/"
 FACEBOOK = "https://www.facebook.com/Diver-Lauro-193712877866926"
 MAPS_DIR = "https://www.google.com/maps/dir/?api=1&amp;destination=36.6574069%2C-4.5781131"
+MAPS_PLACE = "https://maps.google.com/?cid=12307800670917279967"
 MAPS_REVIEWS = "https://www.google.com/maps/search/?api=1&amp;query=Diver+Lauro+Alhaur%C3%ADn+de+la+Torre"
 FONTS = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
 
@@ -764,11 +765,12 @@ def build_home():
           </address>
         </div>
         <div class="map reveal" style="--d:.12s">
-          <button class="map-load" type="button" data-map-src="https://maps.google.com/maps?q=36.6574069,-4.5781131&amp;z=16&amp;hl=es&amp;output=embed">
-            <span class="map-pin">{ic("pin")}</span>
-            <strong>Ver el mapa</strong>
-            <small>Calle Crianza, 30 · Alhaurín de la Torre<br>Al pulsar se carga Google Maps, que puede usar sus propias cookies.</small>
-          </button>
+          <a class="map-static" href="{MAPS_PLACE}" target="_blank" rel="noopener" aria-label="Ver Diver Lauro en Google Maps">
+            <img src="/img/mapa.webp" alt="Mapa de la zona de Diver Lauro: Calle Crianza, 30, Parque Empresarial Laurotorre, Alhaurín de la Torre" width="1100" height="1000" loading="lazy">
+            <span class="map-marker" aria-hidden="true"><span class="map-pin">{ic("pin")}</span><b>Diver Lauro</b></span>
+            <span class="map-open">{ic("google")} Ver en Google Maps</span>
+          </a>
+          <small class="map-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></small>
           <a class="btn btn-primary map-btn" href="{MAPS_DIR}" target="_blank" rel="noopener">Cómo llegar {ic("arrow")}</a>
         </div>
       </div>
