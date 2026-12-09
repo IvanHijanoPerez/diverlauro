@@ -47,6 +47,24 @@ EXTRA_ICONS = """      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4"
 SPRITE = (ROOT / "tools/partials/sprite.html").read_text(encoding="utf-8").replace("    </defs>", EXTRA_ICONS + "    </defs>")
 
 
+def _v(rel: str) -> str:
+    """Huella del archivo para que el navegador descargue la versión nueva cuando cambie."""
+    import hashlib
+    return hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:8]
+
+
+def clean_urls(html: str) -> str:
+    """Quita la barra final de las direcciones internas: /condiciones/ -> /condiciones."""
+    import re
+    return re.sub(r'((?:href|content)="|"(?:item|url|@id|mainEntityOfPage)": ")((?:https://diverlauro\.com)?/[a-z0-9][a-z0-9\-/]*?)/(?=["#])', r"\1\2", html)
+
+
+def write_page(rel: str, html: str):
+    out = ROOT / rel
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(clean_urls(html), encoding="utf-8")
+
+
 def ic(name: str) -> str:
     return f'<svg class="ic"><use href="#i-{name}"/></svg>'
 
@@ -210,7 +228,7 @@ def head(title, desc, path, jsonld, og_image="/img/og-image.jpg", index=True):
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css?v={_v('css/styles.css')}">
   <script>
     (function () {{
       var m; try {{ m = localStorage.getItem("dl-mode"); }} catch (e) {{}}
@@ -307,7 +325,7 @@ def footer():
 
   <a class="wa-float" href="{WA_DEFAULT}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">{ic("chat")}</a>
 
-  <script src="/js/main.js" defer></script>
+  <script src="/js/main.js?v={_v('js/main.js')}" defer></script>
 </body>
 </html>
 """
@@ -760,7 +778,7 @@ def build_home():
 
 """
     html += footer()
-    (ROOT / "index.html").write_text(html, encoding="utf-8")
+    write_page("index.html", html)
 
 
 # ---------------------------------------------------------------------------
@@ -872,9 +890,7 @@ def build_page(p):
 
 """
     html += footer()
-    out = ROOT / p["slug"] / "index.html"
-    out.parent.mkdir(exist_ok=True)
-    out.write_text(html, encoding="utf-8")
+    write_page(f"{p['slug']}.html", html)
 
 
 def idea_cards(exclude=None):
@@ -919,9 +935,7 @@ def build_ideas_index():
 
 """
     html += footer()
-    out = ROOT / "ideas" / "index.html"
-    out.parent.mkdir(exist_ok=True)
-    out.write_text(html, encoding="utf-8")
+    write_page("ideas.html", html)
 
 
 def build_article(a):
@@ -981,9 +995,7 @@ def build_article(a):
 
 """
     html += footer()
-    out = ROOT / "ideas" / a["slug"] / "index.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html, encoding="utf-8")
+    write_page(f"ideas/{a['slug']}.html", html)
 
 
 def build_doc(d):
@@ -1014,16 +1026,14 @@ def build_doc(d):
 
 """
     html += footer()
-    out = ROOT / d["slug"] / "index.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html, encoding="utf-8")
+    write_page(f"{d['slug']}.html", html)
 
 
 def build_sitemap():
     from datetime import date
     today = date.today().isoformat()
-    urls = [("/", "1.0")] + [(f"/{p['slug']}/", "0.8") for p in PAGES] + [("/ideas/", "0.6")] + \
-        [(f"/ideas/{a['slug']}/", "0.6") for a in ARTICLES] + [(f"/{d['slug']}/", "0.4") for d in DOCS if d["index"]]
+    urls = [("/", "1.0")] + [(f"/{p['slug']}", "0.8") for p in PAGES] + [("/ideas", "0.6")] + \
+        [(f"/ideas/{a['slug']}", "0.6") for a in ARTICLES] + [(f"/{d['slug']}", "0.4") for d in DOCS if d["index"]]
     body = "\n".join(f"  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{today}</lastmod>\n    <priority>{pr}</priority>\n  </url>" for u, pr in urls)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n', encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /tools/\nDisallow: /redes-sociales/\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")

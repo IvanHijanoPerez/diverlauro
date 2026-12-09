@@ -10,15 +10,15 @@ Publicada en **https://diverlauro.com/** (Cloudflare Pages: cada `git push` a `m
 - **Modo día / noche** automático según la hora (noche de 20:00 a 7:00), con interruptor. Recuerda la elección del visitante.
 - **Animaciones ligeras** (solo CSS, sin librerías): globos que se explotan al tocarlos, confeti, bola de discoteca de noche, apariciones al hacer scroll. Se pausan cuando no se ven y respetan "reducir movimiento".
 - **Páginas por celebración** (para salir en Google con cada búsqueda):
-  - `/cumpleanos-infantiles-alhaurin-de-la-torre/`
-  - `/comuniones-bautizos-alhaurin-de-la-torre/`
-  - `/despedidas-fiestas-noche-alhaurin-de-la-torre/`
-  - `/comidas-empresa-eventos-alhaurin-de-la-torre/`
-- **Guías "Ideas para tu fiesta"** en `/ideas/` (cumpleaños infantil, comunión o bautizo, despedidas, comida de empresa): contenido útil que atrae visitas desde Google. Se editan en `tools/ideas.py`.
+  - `/cumpleanos-infantiles-alhaurin-de-la-torre`
+  - `/comuniones-bautizos-alhaurin-de-la-torre`
+  - `/despedidas-fiestas-noche-alhaurin-de-la-torre`
+  - `/comidas-empresa-eventos-alhaurin-de-la-torre`
+- **Guías "Ideas para tu fiesta"** en `/ideas` (cumpleaños infantil, comunión o bautizo, despedidas, comida de empresa): contenido útil que atrae visitas desde Google. Se editan en `tools/ideas.py`.
 - **Contacto por cualquier canal**: WhatsApp, correo, Instagram, Facebook y teléfono.
 - **Formulario → WhatsApp** con tipo de celebración, fecha, horario e invitados. No necesita servidor ni guarda datos.
 - **SEO local**: datos estructurados `LocalBusiness`/`EventVenue`, `Service`, `BreadcrumbList` y `FAQPage`; Open Graph; `sitemap.xml`; `robots.txt`.
-- **Condiciones de reserva** (`/condiciones/`) y páginas legales: **aviso legal**, **privacidad** y **cookies**. Se editan en `tools/legal.py` (revisadlas con el gestor).
+- **Condiciones de reserva** (`/condiciones`) y páginas legales: **aviso legal**, **privacidad** y **cookies**. Se editan en `tools/legal.py` (revisadlas con el gestor).
 - **Sin cookies de terceros al entrar**: las fuentes se sirven desde la propia web (`fonts/`, licencia OFL) y el mapa de Google solo se carga al pulsar «Ver el mapa».
 - **Kit de Instagram** en `redes-sociales/` (ver `redes-sociales/LEEME.md`).
 
